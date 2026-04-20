@@ -128,33 +128,37 @@ const columns: { title: string; items: PortfolioItem[] }[] = [
   {
     title: "Program Development",
     items: [
+      {
+        title: "Courses Taught",
+        resources: [
+          { label: "CS 107", url: "https://catalog.usfca.edu/preview_course_nopop.php?catoid=41&coid=584925" },
+          { label: "CS 110", url: "https://catalog.usfca.edu/preview_course_nopop.php?catoid=38&coid=555484" },
+          { label: "CS 10", url: "https://cs10.org/su24/" },
+        ],
+      },
+      {
+        title: "Curriculum Developed",
+        subCards: [
+          { title: "Vibe Coding" },
+          {
+            title: "Future Trailblazer Challenge",
+            resources: [{ label: "Curriculum Website", url: "http://tinyurl.com/TBLZChallenge" }],
+          },
+          {
+            title: "Thunkable",
+            resources: [{ label: "Curriculum Website", url: "https://sites.google.com/view/cs107/home" }],
+          },
+          {
+            title: "App Inventor",
+            resources: [{ label: "Curriculum Website", url: "http://tinyurl.com/appinventorsf2" }],
+          },
+          {
+            title: "Scratch",
+            resources: [{ label: "Curriculum Website", url: "http://tinyurl.com/ScratchV4" }],
+          },
+        ],
+      },
       { title: "Student Projects", subCards: studentProjectsSubCards },
-      { title: "Vibe Coding" },
-      { title: "CS 107" },
-      {
-        title: "Future Trailblazer Challenge",
-        resources: [
-          { label: "Curriculum Website", url: "http://tinyurl.com/TBLZChallenge" },
-        ],
-      },
-      {
-        title: "Thunkable",
-        resources: [
-          { label: "Curriculum Website", url: "https://sites.google.com/view/cs107/home" },
-        ],
-      },
-      {
-        title: "App Inventor",
-        resources: [
-          { label: "Curriculum Website", url: "http://tinyurl.com/appinventorsf2" },
-        ],
-      },
-      {
-        title: "Scratch",
-        resources: [
-          { label: "Curriculum Website", url: "http://tinyurl.com/ScratchV4" },
-        ],
-      },
     ],
   },
   {
