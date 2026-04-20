@@ -371,6 +371,8 @@ function PortfolioCard({ item, index }: { item: PortfolioItem; index: number }) 
 }
 
 export function PortfolioGrid() {
+  const [activeColumn, setActiveColumn] = useState("Program Development");
+
   return (
     <section id="portfolio" className="py-24 px-6">
       <div className="max-w-6xl mx-auto">
@@ -387,17 +389,41 @@ export function PortfolioGrid() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {columns.map((column) => (
-            <div key={column.title} className="flex flex-col gap-3">
-              <div className="w-full py-3 px-4 rounded-xl font-semibold text-sm text-center bg-primary text-primary-foreground shadow-md">
-                {column.title}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-start">
+          {columns.map((column) => {
+            const isActive = activeColumn === column.title;
+            return (
+              <div key={column.title} className="flex flex-col gap-3">
+                <button
+                  onClick={() => setActiveColumn(column.title)}
+                  className={cn(
+                    "w-full py-3 px-4 rounded-xl font-semibold text-sm text-center text-primary-foreground transition-all duration-200",
+                    isActive
+                      ? "bg-primary shadow-md"
+                      : "bg-primary/50 hover:bg-primary/70 cursor-pointer"
+                  )}
+                >
+                  {column.title}
+                </button>
+                <AnimatePresence initial={false}>
+                  {isActive && (
+                    <motion.div
+                      key="cards"
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3, ease: "easeInOut" }}
+                      className="flex flex-col gap-3 overflow-hidden"
+                    >
+                      {column.items.map((item, i) => (
+                        <PortfolioCard key={item.title} item={item} index={i} />
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
-              {column.items.map((item, i) => (
-                <PortfolioCard key={item.title} item={item} index={i} />
-              ))}
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
